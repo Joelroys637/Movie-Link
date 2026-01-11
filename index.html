@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBot - AI Movie Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Glassmorphism Background Elements -->
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+
+        <header class="chat-header">
+            <div class="logo">
+                <i class="fa-solid fa-film"></i>
+                <span>CineBot</span>
+            </div>
+            <div class="status-indicator">
+                <span class="dot"></span>
+                Online
+            </div>
+        </header>
+
+        <main class="chat-window" id="chat-window">
+            <div class="message bot-message welcome-message">
+                <div class="avatar">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <p>Hello! I'm CineBot. 🎬</p>
+                    <p>Tell me a movie name, and I'll find details and check for legal streaming options.</p>
+                </div>
+            </div>
+            <!-- Messages will be injected here -->
+        </main>
+
+        <footer class="chat-input-area">
+            <form id="chat-form" class="input-wrapper">
+                <button type="button" class="action-btn" id="api-key-btn" title="Set API Key">
+                    <i class="fa-solid fa-key"></i>
+                </button>
+                <input type="text" id="user-input" placeholder="Type a movie name (e.g., Inception)..."
+                    autocomplete="off">
+                <button type="submit" class="send-btn">
+                    <i class="fa-regular fa-paper-plane"></i>
+                </button>
+            </form>
+        </footer>
+    </div>
+
+    <!-- API Key Modal -->
+    <div id="api-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Setup OMDb API</h3>
+            <p>To fetch real movie data, this app requires a free OMDb API key.</p>
+            <input type="text" id="api-key-input" placeholder="Enter your OMDb API Key">
+            <div class="modal-buttons">
+                <a href="https://www.omdbapi.com/apikey.aspx" target="_blank" class="text-link">Get Free Key</a>
+                <button id="save-api-key">Save Key</button>
+            </div>
+            <p class="small-text">Your key is stored locally in your browser.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
